@@ -1,0 +1,16 @@
+{% extends 'todos/index.html' %}
+
+{% block content %}
+  <div class="card text-center">
+    <div class="card-header display-6">Create an account</div>
+    <form method="post" class="text-start">
+      {% csrf_token %}
+      <div class="card-body">
+        {{ form.as_p }}
+      </div>
+      <div class="card-footer text-body-secondary text-center">
+        <button type="submit" class="btn btn-lg btn-success">Register</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

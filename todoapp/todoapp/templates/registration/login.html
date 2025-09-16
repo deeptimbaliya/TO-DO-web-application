@@ -1,0 +1,20 @@
+{% extends 'todos/index.html' %}
+
+{% block content %}
+  <div class="card text-center">
+    <div class="card-header display-6">Login here</div>
+    <form method="post">
+      {% csrf_token %}
+      <div class="card-body text-start ">
+        <div class="mb-3">
+          {{ form.as_p}}
+        {% if error %}
+          <p class="text-danger">{{ error }}</p>
+        {% endif %}
+      </div>
+      <div class="card-footer text-body-secondary">
+        <button type="submit" class="btn btn-lg btn-success">Login</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

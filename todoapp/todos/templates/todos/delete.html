@@ -1,0 +1,13 @@
+{% extends 'todos/index.html' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header display-6">Delete Conformation</div>
+    <div class="card-body">
+      <h5 class="card-title h2 ">Are you sure you want to Delete this task</h5>
+      <form  method="post" class="mt-4">
+        {% csrf_token %}    
+        <button type="submit" class="btn btn-lg btn-danger">Conform Delete</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

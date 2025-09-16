@@ -1,0 +1,55 @@
+{% extends 'todos/index.html' %}
+
+{% block title %}
+  Task
+{% endblock %}
+{% block content %}
+  {% if todos_list %}
+    <div class="container-fluid text-center mt-3">
+      <p class="display-6 text-danger"><strong>Panding Task</strong></p>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4 m-2">
+      {% for todos in todos_list %}
+        {% if not todos.completed %}
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title "><strong>{{ todos.todo_title }}</strong></h5>
+              </div>
+              <div class="card-footer">
+                <a href="/todo/{{ todos.id }}/" class="btn btn-primary">Task Details >></a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="container-fluid text-center mt-3">
+      <p class="display-6 text-success"><strong>Completed Task</strong></p>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4 m-2">
+      {% for todos in todos_list %}
+        {% if  todos.completed %}
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title "><strong>{{ todos.todo_title }}</strong></h5>
+              </div>
+              <div class="card-footer">
+                <a href="/todo/{{ todos.id }}/" class="btn btn-primary">Task Details >></a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="container-fluid text-center mt-4 d-flex justify-content-center gap-5">
+      <a class="btn btn-primary btn-lg" href="/addtodo/">+ Add task</a>
+    </div>
+  {% else %}
+    <div class="container-fluid text-center mt-5">
+      <p class="display-6">No Tasks are available.</p>
+      <a class="btn btn-primary btn-lg" href="/addtodo/">+ Add task</a>
+    </div>
+  {% endif %}
+{% endblock %}

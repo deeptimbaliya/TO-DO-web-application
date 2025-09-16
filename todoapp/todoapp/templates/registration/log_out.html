@@ -1,0 +1,14 @@
+{% extends "todos/index.html" %}
+{% block content %}
+    <div class="card">
+  <h5 class="card-header">Log Out Conformation</h5>
+  <div class="card-body">
+    <form method="post">
+        {% csrf_token %}
+        <h1 class="display-6"> Are you sure you want to log out.</h1>
+        <button type="submit" class="btn btn-lg btn-danger">Logout</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}
